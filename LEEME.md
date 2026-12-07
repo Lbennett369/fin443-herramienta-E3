@@ -39,6 +39,9 @@ Rscript herramienta_E3.R ../base_E3 21556442-8 salida
 
 El RUT se acepta con o sin puntos y con o sin guion. Tarda unos 10 segundos.
 
+En RStudio también se puede abrir `herramienta_E3.R` y usar **Source**: sin argumentos toma los tres valores
+de la línea `args <- c(...)` (carpeta de datos, RUT y carpeta de salida), que se pueden editar.
+
 ## Qué produce
 
 - `<carpeta_salida>/resultados_E3.csv`: columnas `metrica,valor`, las 30 métricas en el orden pedido,

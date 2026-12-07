@@ -18,7 +18,22 @@
 #   3. T = 0,5 años (parametros_D5.csv). Sin descuento de los pagos esperados (sesgo pequeño).
 #   4. La historia es del pasado: el resultado solo ilustra el orden de magnitud.
 # =============================================================================
+# --- carpeta de este programa (con Rscript, con Source de RStudio o con source()) ---
+carpeta_script <- function() {
+  f <- sub("^--file=", "", commandArgs(FALSE)[grepl("^--file=", commandArgs(FALSE))])
+  if (length(f)) return(dirname(normalizePath(f[1])))
+  of <- tryCatch(sys.frame(1)$ofile, error = function(e) NULL)
+  if (!is.null(of)) return(dirname(normalizePath(of)))
+  if (requireNamespace("rstudioapi", quietly = TRUE) && rstudioapi::isAvailable())
+    return(dirname(rstudioapi::getSourceEditorContext()$path))
+  getwd()
+}
 a <- commandArgs(TRUE)
+if (length(a) == 0) {         # al usar Source en RStudio (sin argumentos): edite estas 2 líneas
+  setwd(carpeta_script())
+  a <- c("salida/resultados_E3.csv",   # salida de la herramienta
+         "../base_E3")                  # carpeta de datos
+}
 if (length(a) < 2) stop("Uso: Rscript estimaciones_memo.R <resultados_E3.csv> <carpeta_datos>")
 r <- read.csv(a[1], stringsAsFactors = FALSE); m <- setNames(as.numeric(r$valor), r$metrica)
 p <- read.csv(file.path(a[2], "parametros_D5.csv"))

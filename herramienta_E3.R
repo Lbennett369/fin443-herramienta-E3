@@ -4,13 +4,31 @@
 #
 # Uso:  Rscript herramienta_E3.R <carpeta_datos> <RUT> <carpeta_salida>
 # Ej.:  Rscript herramienta_E3.R ../base_E3 21556442-8 salida
+# En RStudio: abra el archivo y use Source; sin argumentos usa los 3 valores de la línea 'args <- c(...)'.
 #
 # Toma la cartera del RUT desde carteras_E3.csv y ejecuta, sobre una COPIA de los datos,
 # mis tres programas de los desafios (src/desafio4.R, desafio5.R y desafio6.R, sin cambios).
 # Junta las 30 metricas pedidas en <carpeta_salida>/resultados_E3.csv (metrica,valor).
 # No modifica la carpeta de datos y no usa rutas fijas. Solo R base.
 # =============================================================================
+# --- carpeta de este programa (con Rscript, con Source de RStudio o con source()) ---
+carpeta_script <- function() {
+  f <- sub("^--file=", "", commandArgs(FALSE)[grepl("^--file=", commandArgs(FALSE))])
+  if (length(f)) return(dirname(normalizePath(f[1])))
+  of <- tryCatch(sys.frame(1)$ofile, error = function(e) NULL)
+  if (!is.null(of)) return(dirname(normalizePath(of)))
+  if (requireNamespace("rstudioapi", quietly = TRUE) && rstudioapi::isAvailable())
+    return(dirname(rstudioapi::getSourceEditorContext()$path))
+  getwd()
+}
+aqui <- carpeta_script()
 args <- commandArgs(trailingOnly = TRUE)
+if (length(args) == 0) {      # al usar Source en RStudio (sin argumentos): edite estas 3 líneas
+  setwd(aqui)
+  args <- c("../base_E3",     # carpeta de datos
+            "21556442-8",     # RUT
+            "salida")         # carpeta de salida
+}
 if (length(args) != 3) stop("Uso: Rscript herramienta_E3.R <carpeta_datos> <RUT> <carpeta_salida>")
 datos <- normalizePath(args[1], mustWork = TRUE)
 rut_in <- args[2]
@@ -18,9 +36,6 @@ dir.create(args[3], recursive = TRUE, showWarnings = FALSE)
 salida <- normalizePath(args[3], mustWork = TRUE)
 
 # --- carpeta donde estan mis tres programas (junto a esta herramienta, en src/) ---
-ca <- commandArgs(FALSE)
-f <- sub("^--file=", "", ca[grepl("^--file=", ca)])
-aqui <- if (length(f)) dirname(normalizePath(f[1])) else getwd()
 src <- file.path(aqui, "src")
 for (s in c("desafio4.R", "desafio5.R", "desafio6.R"))
   if (!file.exists(file.path(src, s))) stop("Falta ", file.path(src, s))
@@ -58,7 +73,7 @@ write.csv(cart, file.path(trab, "cartera.csv"), row.names = FALSE, quote = FALSE
 
 # --- ejecutar los tres desafios en la carpeta de trabajo ---
 rs <- file.path(R.home("bin"), "Rscript")
-ant <- setwd(trab); on.exit(setwd(ant), add = TRUE)
+ant <- setwd(trab)   # (se vuelve a esta carpeta con setwd(ant) al terminar los tres programas)
 for (s in c("desafio4.R", "desafio5.R", "desafio6.R")) {
   t0 <- Sys.time(); cat("Ejecutando", s, "...\n")
   # se copia el programa a la carpeta de trabajo y se llama con nombre relativo

@@ -1,0 +1,6 @@
+# Datos del curso y salidas: no se suben
+base_E3/
+salida*/
+*.csv
+.Rhistory
+.DS_Store

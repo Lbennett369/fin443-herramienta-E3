@@ -6,7 +6,7 @@ IA usada: Claude (Claude Code). Datos y enunciado leídos en mi computador; todo
 |---|---|---|---|
 | 1 | Subí el enunciado, `metricas_E3.csv`, `base_E3.zip` y `probar_mi_E3.R`: "explícame de qué se trata, qué detectas y todo". | Resumió el contrato (un comando, 30 métricas, entrega y puntaje) y listó diferencias de los datos: parámetros nuevos por pieza (VaR 97,5 %, put K = 0,97, α = 0,95…), formatos de fecha distintos (tbill en mes/día/año), `tasas_mercado.csv` con nota "todo continuo" frente a la columna `convencion`, un bono vencido, mi cartera de 20 emisores con pesos que suman 1. | Abrí los archivos y comprobé cada punto (pesos suman 1,0000; BF01 vence antes de la fecha de valoración; los parámetros). |
 | 2 | "Sí, empieza con la herramienta." | Escribió `herramienta_E3.R`: crea una copia de los datos, escribe la `cartera.csv` del RUT y ejecuta mis `desafio4.R`, `desafio5.R` y `desafio6.R`, y junta las 30 métricas. | La corrí con mi RUT y con otro; pasé `probar_mi_E3.R` (15/15 OK); revisé que las cifras de mercado no cambian entre RUT y las de cartera sí. |
-| 3 | Memo de una página con mis cifras. | Escribió el borrador con las 4 preguntas. | Contrasté cada cifra del memo con `riesgo.csv`, `resultados_D5.csv` y `resultados_D6.csv`; marqué como estimación propia el cálculo del pago esperado del collar y la put. |
+| 3 | Memo de una página con mis cifras. | Escribió el borrador con las 4 preguntas. | Contrasté cada cifra del memo con `riesgo.csv`, `resultados_D5.csv` y `resultados_D6.csv`; marqué como estimación propia el cálculo del pago esperado de la put y del collar, y lo dejé reproducible en `estimaciones_memo.R` (reproduce 1,10 y 3,63). |
 
 ## Errores de la IA que encontré
 

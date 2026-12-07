@@ -73,6 +73,20 @@ curva de tasas, put, collar y bonos → exceso sobre T-bill, Newey–West, GARCH
   datos ocultos del profesor; el D6 fue corregido con puntaje 2). Se probó también desde una carpeta con tilde
   y espacios en la ruta.
 
+## Estimaciones propias del memo (no son parte de las 30 métricas)
+
+La sección 2 del memo compara la put con el collar usando el **pago esperado en el mundo real** de cada opción.
+Esas cifras no salen de `resultados_E3.csv`; las calcula `estimaciones_memo.R`:
+
+```
+Rscript estimaciones_memo.R salida/resultados_E3.csv ../base_E3
+```
+
+Supuestos: S_T lognormal, mediana que crece a la tasa histórica anual de la cartera (10,57 %, de `RET_ACUM` y
+`N_DIAS`), volatilidad `SIGMA_HIST`, T = 0,5 años y sin descuento. Resultado con mi cartera: pago esperado de la
+put (K = 97) = 1,10 (prima 2,61, costo neto esperado 1,50); pago esperado de la call cedida (K = 106,98) = 3,63.
+Es una ilustración del orden de magnitud: la deriva histórica no es una predicción.
+
 ## Limitaciones
 
 - Cartera de **pesos fijos** aplicados a todo el historial (sin rebalanceo ni costos de transacción).
